@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildSafe — Evaluación de vulnerabilidad sísmica</title>
+
+    <!-- Ícono de la pestaña del navegador -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido principal</a>
+
+    <!-- ÍCONOS (se reutilizan en toda la página) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12l5 5 9-10" />
+        </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 018 0v3" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </symbol>
+        <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+          <circle cx="12" cy="13" r="3.5" />
+        </symbol>
+        <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M9 14l2 2 4-4" />
+        </symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 6v12M15 9.5c0-1-1.3-1.8-3-1.8s-3 .8-3 2c0 3 6 1.6 6 4.3 0 1.2-1.3 2-3 2s-3-.8-3-1.8" />
+        </symbol>
+        <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12h4l3-7 4 14 3-7h6" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />
+        </symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 1v3M12 20v3M1 12h3M20 12h3" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="15" r="4" />
+          <path d="M11 12l9-9M16 7l3 3M14 9l2 2" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+        </symbol>
+        <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <circle cx="9" cy="11" r="2" />
+          <path d="M6 16c0-2 6-2 6 0M14 10h4M14 14h4" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="3" width="14" height="18" rx="2" />
+          <circle cx="12" cy="10" r="2.5" />
+          <path d="M8 17c0-3 8-3 8 0M3 8h2M3 12h2M3 16h2" />
+        </symbol>
+        <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- PÁGINA DE INICIO -->
+    <div id="vLanding">
+      <!-- 1. BARRA DE NAVEGACIÓN (HEADER) -->
+      <header class="lh">
+        <div class="lh-in">
+          <a class="brand" href="#inicio">
+            <img src="assets/img/logo.png" alt="" width="786" height="640" />
+            <span>BuildSafe</span>
+          </a>
+          <nav class="lnav" aria-label="Secciones">
+            <a href="#inicio">Inicio</a>
+            <a href="#como">Cómo funciona</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+          <div class="lact">
+            <button class="btn lk" data-go="L">Iniciar sesión</button>
+            <button class="btn" data-go="R">Crear cuenta</button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <!-- 2. SECCIÓN PRINCIPAL (HERO) -->
+        <section id="inicio" class="hero">
+          <div class="in">
+            <div>
+              <span class="pill">
+                <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+                Seguridad sísmica participativa
+              </span>
+              <h1>
+                Sepa en qué estado está su vivienda
+                <em>antes de que lo diga un sismo</em>
+              </h1>
+              <p class="lead">
+                Evaluación preliminar y participativa para viviendas autoconstruidas de Lima y Callao. Responda 6 preguntas sencillas y reciba recomendaciones claras.
+              </p>
+              <div class="cta">
+                <button class="btn" data-go="R">Comenzar ahora</button>
+                <a class="btn sec" href="#como">Cómo funciona</a>
+              </div>
+              <div class="mini">
+                <span>
+                  <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                  Gratuito
+                </span>
+                <span>
+                  <svg class="i" aria-hidden="true"><use href="#i-clock" /></svg>
+                  Unos 2 minutos
+                </span>
+                <span>
+                  <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                  Datos protegidos
+                </span>
+              </div>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="st">
+                <i></i>
+                Evaluación en curso
+              </div>
+              <h3>¿Cuántos pisos tiene la vivienda?</h3>
+              <p>Seleccione una opción</p>
+              <div class="op">
+                <span class="dot"></span>
+                <span>1 piso</span>
+              </div>
+              <div class="op on">
+                <span class="dot"></span>
+                <span>2 pisos</span>
+              </div>
+              <div class="op">
+                <span class="dot"></span>
+                <span>3 pisos o más</span>
+              </div>
+              <div class="medidor">
+                <span class="a"></span>
+                <span class="b"></span>
+                <span class="c"></span>
+                <b style="left: 50%"></b>
+              </div>
+              <div class="leyenda">
+                <span>Bajo</span>
+                <span>Medio</span>
+                <span>Alto</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 3. BENEFICIOS -->
+        <section id="beneficios" class="alt">
+          <div class="in">
+            <div class="tit">
+              <small>Beneficios</small>
+              <h2>Todo lo que necesita para conocer su vivienda</h2>
+              <p>Una herramienta simple, pensada para propietarios, voluntarios y líderes comunitarios.</p>
+            </div>
+            <div class="g4">
+              <div class="fc">
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-list" /></svg>
+                </div>
+                <h3>Una pregunta por pantalla</h3>
+                <p>Lenguaje sencillo, sin términos técnicos ni formularios largos.</p>
+              </div>
+              <div class="fc">
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-chart" /></svg>
+                </div>
+                <h3>Resultado claro</h3>
+                <p>Nivel de riesgo con color, ícono y texto, fácil de entender.</p>
+              </div>
+              <div class="fc">
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-home" /></svg>
+                </div>
+                <h3>Recomendaciones</h3>
+                <p>Acciones concretas según las características de su vivienda.</p>
+              </div>
+              <div class="fc">
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-clock" /></svg>
+                </div>
+                <h3>Historial</h3>
+                <p>Guarde cada evaluación y compare su avance en el tiempo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 4. CÓMO FUNCIONA -->
+        <section id="como">
+          <div class="in">
+            <div class="tit">
+              <small>Simple y rápido</small>
+              <h2>¿Cómo funciona BuildSafe?</h2>
+              <p>Diseñado para evaluar su vivienda con el menor número de pasos posible.</p>
+            </div>
+            <div class="g3">
+              <div>
+                <div class="num" aria-hidden="true">1</div>
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+                </div>
+                <h3>Cree su cuenta</h3>
+                <p>Regístrese con su correo y elija su rol.</p>
+              </div>
+              <div>
+                <div class="num" aria-hidden="true">2</div>
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-list" /></svg>
+                </div>
+                <h3>Responda 6 preguntas</h3>
+                <p>Material, pisos, suelo, grietas, antigüedad y supervisión.</p>
+              </div>
+              <div>
+                <div class="num" aria-hidden="true">3</div>
+                <div class="ib">
+                  <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+                </div>
+                <h3>Reciba su resultado</h3>
+                <p>Nivel de riesgo y recomendaciones para actuar.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 5. SEGURIDAD -->
+        <section id="seguridad" class="alt">
+          <div class="in seg">
+            <div>
+              <small>Su información protegida</small>
+              <h2>Diseñado pensando en su seguridad</h2>
+              <p class="lead">Su privacidad es una prioridad. BuildSafe guarda solo lo necesario para mostrarle su historial.</p>
+              <ul class="chk">
+                <li>
+                  <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                  Contraseñas guardadas de forma cifrada (hash)
+                </li>
+                <li>
+                  <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                  Acceso según tipo de usuario
+                </li>
+                <li>
+                  <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                  Historial visible solo para su cuenta
+                </li>
+                <li>
+                  <svg class="i" aria-hidden="true"><use href="#i-check" /></svg>
+                  Resultado orientativo, con recomendaciones claras
+                </li>
+              </ul>
+            </div>
+            <div class="segc">
+              <div class="ib">
+                <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+              </div>
+              <h3>Su vivienda, mejor informada</h3>
+              <p class="lead" style="margin: 0 auto">Tecnología pensada para ayudarle a tomar decisiones antes de que ocurra un sismo.</p>
+            </div>
+          </div>
+        </section>
+        <!-- 6. LLAMADO A LA ACCIÓN -->
+        <section class="band">
+          <div class="in">
+            <div>
+              <h2>Evalúe su vivienda con BuildSafe</h2>
+              <p>Únase a la red de vecinos que se preparan ante un sismo.</p>
+            </div>
+            <button class="btn na" data-go="R">
+              Crear cuenta gratis
+              <svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+          </div>
+        </section>
+      </main>
+      <!-- 7. PIE DE PÁGINA (FOOTER) -->
+      <footer class="foot" id="contacto">
+        <div class="in">
+          <div>
+            <img class="logo" src="assets/img/logo.png" alt="BuildSafe" width="786" height="640" />
+            <p>Evaluación de vulnerabilidad sísmica para viviendas de Lima y Callao.</p>
+          </div>
+          <div>
+            <h3>Plataforma</h3>
+            <a href="#como">Cómo funciona</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#seguridad">Seguridad</a>
+          </div>
+          <div>
+            <h3>Cuenta</h3>
+            <a href="#" data-go="L">Iniciar sesión</a>
+            <a href="#" data-go="R">Crear cuenta</a>
+          </div>
+          <div>
+            <h3>Contacto</h3>
+            <a href="mailto:BuildSafe@gmail.com">BuildSafe@gmail.com</a>
+          </div>
+        </div>
+        <div class="copy">© 2026 BuildSafe. Todos los derechos reservados.</div>
+      </footer>
+    </div>
+
+    <!-- PANTALLA DE ACCESO -->
+    <section id="vAcceso" class="acceso" hidden>
+      <!-- Panel azul con la presentación -->
+      <aside class="panel">
+        <div class="pin">
+          <img class="logo" src="assets/img/logo.png" alt="BuildSafe" width="786" height="640" />
+          <span class="badge">
+            <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+            Plataforma de evaluación sísmica
+          </span>
+          <h2>
+            Sepa en qué estado está su vivienda
+            <em>antes de que lo diga un sismo</em>
+          </h2>
+          <p>Acceda a BuildSafe para evaluar su vivienda, recibir recomendaciones y consultar su historial.</p>
+          <ul>
+            <li>
+              <span class="pi">
+                <svg class="i" aria-hidden="true"><use href="#i-list" /></svg>
+              </span>
+              <span>
+                <b>Preguntas sencillas</b>
+                <small>Una pregunta por pantalla.</small>
+              </span>
+            </li>
+            <li>
+              <span class="pi">
+                <svg class="i" aria-hidden="true"><use href="#i-chart" /></svg>
+              </span>
+              <span>
+                <b>Resultado claro</b>
+                <small>Color, ícono y texto.</small>
+              </span>
+            </li>
+            <li>
+              <span class="pi">
+                <svg class="i" aria-hidden="true"><use href="#i-clock" /></svg>
+              </span>
+              <span>
+                <b>Historial de evaluaciones</b>
+                <small>Consulte sus resultados cuando quiera.</small>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+      <main class="lado">
+        <div class="card">
+          <button type="button" class="back" data-back>Volver al inicio</button>
+          <h1 id="tit" style="font-size: 1.6rem; margin: 0">Bienvenido nuevamente</h1>
+          <p id="sub" style="margin: 6px 0 22px; color: var(--ts)">Ingrese sus datos para acceder a su cuenta.</p>
+          <!-- Formulario: iniciar sesión -->
+          <form id="fL" novalidate>
+            <p id="eL" class="err" role="alert"></p>
+            <div class="campo">
+              <label for="lc">Correo electrónico</label>
+              <div class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+                <input id="lc" name="c" type="email" autocomplete="email" placeholder="ejemplo@correo.com" />
+              </div>
+            </div>
+            <div class="campo">
+              <label for="lk">Contraseña</label>
+              <div class="inp">
+                <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                <input id="lk" name="k" type="password" autocomplete="current-password" placeholder="Ingrese su contraseña" />
+                <button type="button" class="ver" data-ver="lk" aria-label="Mostrar contraseña">
+                  <svg class="i" aria-hidden="true"><use href="#i-eye" /></svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn" style="width: 100%">Iniciar sesión</button>
+          </form>
+          <!-- Formulario: crear cuenta (un dato por fila) -->
+          <form id="fR" hidden novalidate>
+            <p id="eR" class="err" role="alert"></p>
+            <div class="rg2">
+              <div class="campo">
+                <label for="rn">Nombres</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+                  <input id="rn" name="n" type="text" placeholder="" autocomplete="given-name" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="ra">Apellidos</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+                  <input id="ra" name="a" type="text" placeholder="" autocomplete="family-name" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rc">Correo electrónico</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>
+                  <input id="rc" name="c" type="email" placeholder="ejemplo@correo.com" autocomplete="email" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rt">Número de celular</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <input id="rt" name="t" type="tel" placeholder="9 dígitos" inputmode="numeric" maxlength="9" autocomplete="tel-national" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rd">DNI</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-id" /></svg>
+                  <input id="rd" name="d" type="text" placeholder="8 dígitos" inputmode="numeric" maxlength="8" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rr">Su rol</label>
+                <select id="rr" name="r">
+                  <option>Propietario</option>
+                  <option>Voluntario</option>
+                  <option>Líder comunitario</option>
+                </select>
+              </div>
+              <div class="campo full">
+                <label for="rdi">Dirección de residencia (opcional)</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                  <input id="rdi" name="di" type="text" placeholder="Distrito, calle…" autocomplete="street-address" />
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rk">Contraseña</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <input id="rk" name="k" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" />
+                  <button type="button" class="ver" data-ver="rk" aria-label="Mostrar contraseña">
+                    <svg class="i" aria-hidden="true"><use href="#i-eye" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="rk2">Repita la contraseña</label>
+                <div class="inp">
+                  <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <input id="rk2" name="k2" type="password" placeholder="Repita la contraseña" autocomplete="new-password" />
+                  <button type="button" class="ver" data-ver="rk2" aria-label="Mostrar contraseña">
+                    <svg class="i" aria-hidden="true"><use href="#i-eye" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button class="btn" style="width: 100%">Crear cuenta</button>
+          </form>
+          <p class="cam" id="cam">
+            ¿Todavía no tiene cuenta?
+            <button type="button" data-go="R">Crear cuenta</button>
+          </p>
+          <p class="aviso">
+            <svg class="i" aria-hidden="true"><use href="#i-lock" /></svg>
+            Sus datos se guardan solo en este dispositivo.
+          </p>
+        </div>
+      </main>
+    </section>
+
+    <!-- APLICACIÓN (después de iniciar sesión) -->
+    <div id="vApp" hidden>
+      <!-- Barra superior -->
+      <header class="tb">
+        <img class="tl" src="assets/img/logo.png" alt="BuildSafe" width="786" height="640" />
+        <span class="conn" id="conn" role="status"></span>
+        <div class="ta">
+          <button type="button" class="ibt2" data-t="I" data-to="nube" aria-label="Notificaciones">
+            <svg class="i" aria-hidden="true"><use href="#i-bell" /></svg>
+          </button>
+          <button type="button" class="chip2" data-t="P" aria-label="Mi perfil">
+            <span class="av2">
+              <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+            </span>
+            <span class="tx2">
+              <b id="hn">Hola</b>
+              <small id="hr"></small>
+            </span>
+          </button>
+        </div>
+      </header>
+      <div class="shell">
+        <!-- Menú lateral -->
+        <aside class="side">
+          <nav aria-label="Principal">
+            <button data-t="I">
+              <svg class="i" aria-hidden="true"><use href="#i-home" /></svg>
+              Inicio
+            </button>
+            <button data-t="Z">
+              <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+              Mis zonas
+            </button>
+            <button data-t="R">
+              <svg class="i" aria-hidden="true"><use href="#i-cam" /></svg>
+              Reportar problema
+            </button>
+            <button data-t="E">
+              <svg class="i" aria-hidden="true"><use href="#i-clip" /></svg>
+              Nueva evaluación
+            </button>
+            <button data-t="C">
+              <svg class="i" aria-hidden="true"><use href="#i-coin" /></svg>
+              Simulador de costos
+            </button>
+            <button data-t="S">
+              <svg class="i" aria-hidden="true"><use href="#i-wave" /></svg>
+              Simulador sísmico
+            </button>
+            <button data-t="H">
+              <svg class="i" aria-hidden="true"><use href="#i-clock" /></svg>
+              Historial
+            </button>
+            <button data-t="P">
+              <svg class="i" aria-hidden="true"><use href="#i-user" /></svg>
+              Mi perfil
+            </button>
+          </nav>
+          <div class="sbot">
+            <div class="zmon">
+              <span class="ibt">
+                <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+              </span>
+              <div>
+                <b>Estado de la vivienda</b>
+                <small id="zs1">Sin marcar</small>
+              </div>
+            </div>
+            <button type="button" id="salir">Cerrar sesión</button>
+          </div>
+        </aside>
+        <main class="wrap">
+          <!-- Inicio -->
+          <section id="pI">
+            <div class="mh">
+              <h1 id="hola">Hola</h1>
+              <p class="mut">Revise el estado de su vivienda y las zonas de peligro cercanas.</p>
+            </div>
+            <div class="stats s4" id="i1"></div>
+            <div class="ini">
+              <div class="card2">
+                <div class="ch">
+                  <svg class="i" aria-hidden="true"><use href="#i-chart" /></svg>
+                  Resumen de su vivienda
+                </div>
+                <div class="cb" id="rv"></div>
+              </div>
+              <aside class="nube" id="nube" aria-label="Recomendaciones de su evaluación semanal"></aside>
+            </div>
+            <div id="bm">
+              <div class="mhd">
+                <div>
+                  <h2>Mapa de riesgos</h2>
+                  <p class="mut">Revise las zonas de peligro sísmico cerca de su ubicación y marque dónde vive.</p>
+                </div>
+                <div class="mact">
+                  <div class="fil">
+                    <button type="button" class="btn sec" id="mf" aria-expanded="false" aria-controls="mfp">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+                        <circle cx="16" cy="7" r="2" />
+                        <circle cx="8" cy="17" r="2" />
+                      </svg>
+                      Filtros
+                    </button>
+                    <div id="mfp" class="fpan" role="group" aria-label="Mostrar niveles de peligro" hidden>
+                      <label>
+                        <input type="checkbox" id="f_alto" checked />
+                        <span>Peligro alto</span>
+                      </label>
+                      <label>
+                        <input type="checkbox" id="f_medio" checked />
+                        <span>Atención</span>
+                      </label>
+                      <label>
+                        <input type="checkbox" id="f_bajo" checked />
+                        <span>Suelo firme</span>
+                      </label>
+                    </div>
+                  </div>
+                  <button type="button" class="btn" id="mu">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <circle cx="12" cy="12" r="8" />
+                      <path d="M12 1v3M12 20v3M1 12h3M20 12h3" />
+                    </svg>
+                    Mi ubicación
+                  </button>
+                </div>
+              </div>
+              <div class="stats" id="mz" aria-live="polite"></div>
+              <div class="mapgrid">
+                <div>
+                  <div class="macc">
+                    <button type="button" class="btn" id="mc1">Marcar el centro del mapa como mi vivienda</button>
+                    <button type="button" class="btn sec" id="mc2">Usar mi ubicación como mi vivienda</button>
+                    <button type="button" class="btn sec" id="mc3">Ir a mi vivienda</button>
+                    <button type="button" class="btn sec" id="mc4">Quitar marca</button>
+                  </div>
+                  <div
+                    id="mapa"
+                    role="application"
+                    aria-label="Mapa interactivo. Use las flechas para moverse y el botón «Marcar el centro del mapa» para señalar su vivienda."
+                  ></div>
+                  <div class="mbar">
+                    <label class="sw">
+                      <input type="checkbox" id="zt" checked />
+                      <span class="sl" aria-hidden="true"></span>
+                      <span>Mostrar zonas de peligro</span>
+                    </label>
+                    <p id="gs" class="gs" role="status"></p>
+                  </div>
+                  <p id="mm" class="err" role="alert"></p>
+                  <div class="mlegend" role="group" aria-label="Leyenda de zonas">
+                    <span class="lg" style="--c: #a5281b">Peligro alto</span>
+                    <span class="lg" style="--c: #8a5a00">Atención</span>
+                    <span class="lg d" style="--c: #1e7b45">Suelo firme</span>
+                  </div>
+                  <p class="mut" style="font-size: 0.9rem; margin: 10px 0 0">Su vivienda se marca con un pin. Su color (verde, amarillo o rojo) viene de «Mis zonas».</p>
+                </div>
+                <aside class="paso zp" aria-labelledby="zpt">
+                  <div class="zh">
+                    <div>
+                      <h2 class="sh" id="zpt">Zonas cercanas</h2>
+                      <p class="mut" style="margin: 4px 0 0">Zonas de peligro más próximas a su vivienda o ubicación.</p>
+                    </div>
+                    <button type="button" class="rf" id="mr" aria-label="Actualizar zonas cercanas">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 12a9 9 0 1 1-3-6.7" />
+                        <path d="M21 4v5h-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div id="zc"></div>
+                  <button type="button" class="vm" id="zv" aria-expanded="false" aria-controls="zall">Ver todas las zonas</button>
+                  <div id="zall" hidden><ul id="zlist" class="zlist"></ul></div>
+                  <p class="nota">
+                    Zonas
+                    <b>referenciales</b>
+                    : los círculos son aproximados y no reemplazan la microzonificación oficial (CISMID, CENEPRED) ni la revisión de un ingeniero.
+                  </p>
+                </aside>
+              </div>
+            </div>
+          </section>
+          <!-- Reportar problema -->
+          <section id="pR" hidden>
+            <h1>Reportar problema</h1>
+            <p class="mut">Ayude a identificar riesgos en su vivienda: suba una foto o elija un problema.</p>
+            <div class="paso" style="max-width: 820px">
+              <div class="rg">
+                <div>
+                  <label class="up" for="rf">
+                    <svg class="i" aria-hidden="true"><use href="#i-cam" /></svg>
+                    <b>Suba una foto o tome una imagen</b>
+                    <small>JPG o PNG</small>
+                  </label>
+                  <input id="rf" type="file" accept="image/*" capture="environment" class="sr" />
+                  <div id="rpv" class="fotos" style="margin-top: 8px"></div>
+                </div>
+                <div>
+                  <div class="campo">
+                    <label for="rp">O seleccione un problema</label>
+                    <select id="rp"></select>
+                  </div>
+                  <button class="btn" id="rsend" style="width: 100%">Enviar reporte</button>
+                  <p id="rm" class="mut" role="status" style="margin: 10px 0 0"></p>
+                </div>
+              </div>
+              <h2 class="sh" style="margin-top: 20px">Problemas más comunes</h2>
+              <div class="tiles" id="tl"></div>
+            </div>
+          </section>
+          <!-- Mis zonas -->
+          <section id="pZ" hidden>
+            <h1>Mis zonas de riesgo</h1>
+            <p class="mut">Marque el estado de cada parte de su vivienda: verde (bien), amarillo (atención) o rojo (riesgo).</p>
+            <div class="stats s4" id="sg"></div>
+            <div class="dos">
+              <div class="paso">
+                <div id="hc"></div>
+                <p class="leg">
+                  <span class="pt" style="--c: #1e7b45">Verde: bien</span>
+                  <span class="pt" style="--c: #e0a100">Amarillo: atención</span>
+                  <span class="pt" style="--c: #a5281b">Rojo: riesgo</span>
+                </p>
+                <p class="mut" style="font-size: 0.9rem; margin: 0">Toque una parte de la casa para cambiar su color.</p>
+              </div>
+              <div class="paso">
+                <h2 class="sh">Zonas de la vivienda</h2>
+                <div id="pz"></div>
+                <div id="zl"></div>
+              </div>
+            </div>
+          </section>
+          <!-- Nueva evaluación -->
+          <section id="pE" hidden>
+            <h1>Nueva evaluación</h1>
+            <div class="paso" id="caja"></div>
+          </section>
+          <!-- Simulador de costos -->
+          <section id="pC" hidden>
+            <h1>Simulador de costos</h1>
+            <p class="mut">Estime cuánto costaría mejorar su vivienda. Marque los trabajos y ajuste cantidades y precios.</p>
+            <div class="paso">
+              <div id="kl"></div>
+              <div id="kt" class="kt" aria-live="polite"></div>
+              <p id="km" class="mut" role="status"></p>
+              <div class="acc">
+                <button class="btn sec" id="ks">Sugerir según mis zonas</button>
+              </div>
+              <p class="nota">Los precios son referenciales y editables, en soles. No son una cotización: pida presupuestos a un maestro de obra o una empresa.</p>
+            </div>
+          </section>
+          <!-- Simulador sísmico -->
+          <section id="pS" hidden>
+            <h1>Simulador sísmico</h1>
+            <div class="dos">
+              <div class="paso"><div id="sh"></div></div>
+              <div class="paso">
+                <div id="ps"></div>
+                <div class="campo">
+                  <label for="mg">
+                    Magnitud:
+                    <output id="mv" for="mg">7.0</output>
+                  </label>
+                  <input id="mg" type="range" min="5" max="8.5" step="0.5" value="7" />
+                </div>
+                <button class="btn" id="sim" style="width: 100%">Simular sismo</button>
+                <div id="sres" aria-live="polite" style="margin-top: 18px"></div>
+                <p class="nota">Simulación ilustrativa basada en el estado de sus zonas. No predice daños reales.</p>
+              </div>
+            </div>
+          </section>
+          <!-- Historial -->
+          <section id="pH" hidden>
+            <h1>Historial</h1>
+            <div id="lista"></div>
+          </section>
+          <!-- Mi perfil -->
+          <section id="pP" hidden>
+            <h1>Mi perfil</h1>
+            <p class="mut">Administra tu información personal y preferencias.</p>
+            <div id="pcont"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Vinculación del archivo JavaScript externo -->
+    <script src="script.js"></script>
+  </body>
+</html>
