@@ -17,26 +17,26 @@ BuildSafe es una propuesta de solución digital orientada a guiar a las familias
 HTML5, CSS3 y JavaScript (además de los recursos y prototipos vinculados del proyecto).
 
 ## Estructura del repositorio
-## Estructura del repositorio
+
 ```text
 BuildSafe05/
-│
 ├── assets/       # Imágenes y recursos gráficos
 ├── index.html    # Estructura principal de la página
-├── style.css     # Estilos, paleta y diseño responsive
-├── script.js     # Interacciones y comportamientos en frontend
+├── style.css     # Estilos y diseño responsive
+├── script.js     # Interacciones del proyecto
 └── README.md     # Documentación del proyecto
+```
 
-**## Funcionalidades y alcance**
+## Funcionalidades y alcance
 
-- Evaluación preliminar y orientativa de la vulnerabilidad sísmica de viviendas autoconstruidas en Lima y Callao.
-- Presentación de recomendaciones priorizadas de prevención y recursos/enlaces del prototipo UX/UI.
+- Evaluación preliminar de la vulnerabilidad sísmica de viviendas autoconstruidas en Lima y Callao.
+- Recomendaciones de prevención y recursos del prototipo UX/UI.
 - Navegación entre secciones y diseño adaptable (responsive).
 
-**## Integrantes**
+## Integrantes
 
 | Integrante | Código |
-| :--- | :--- |
+|---|---|
 | Banda Aguirre, Josue Martin | U202512107 |
 | Mesias Luna, Adelise Aileen Alessandra | U202515643 |
 | Merjildo Paquiyauri, Andrea Nicolle | U202517416 |
