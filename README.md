@@ -17,11 +17,11 @@ BuildSafe es una propuesta de solución digital orientada a guiar a las familias
 HTML5, CSS3 y JavaScript (además de los recursos y prototipos vinculados del proyecto).
 
 ## Estructura del repositorio
-.
-├── assets/       # Imágenes y recursos gráficos 
-├── index.html    # Estructura principal de la página 
-├── style.css     # Estilos, paleta y diseño responsive 
-├── script.js     # Interacciones y comportamientos en frontend 
+│
+├── assets/       # Imágenes y recursos gráficos
+├── index.html    # Estructura principal de la página
+├── style.css     # Estilos, paleta y diseño responsive
+├── script.js     # Interacciones y comportamientos en frontend
 └── README.md     # Documentación del proyecto
 
 ## Funcionalidades y alcance
