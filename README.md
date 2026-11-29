@@ -10,7 +10,7 @@ BuildSafe es una propuesta de solución digital orientada a guiar a las familias
 
 ## Enlaces del proyecto
 
-- **Repositorio:** https://github.com/andy23nico/BuildSafe05/edit/main/README.md 
+- **Repositorio:** https://github.com/andy23nico/BuildSafe05/blob/main/README.md 
 - **Sitio publicado (GitHub Pages):** https://andy23nico.github.io/BuildSafe05/
 ## Tecnologías
 
