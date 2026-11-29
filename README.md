@@ -27,13 +27,13 @@ BuildSafe05/
 ├── script.js     # Interacciones y comportamientos en frontend
 └── README.md     # Documentación del proyecto
 
-## Funcionalidades y alcance
+**## Funcionalidades y alcance**
 
 - Evaluación preliminar y orientativa de la vulnerabilidad sísmica de viviendas autoconstruidas en Lima y Callao.
 - Presentación de recomendaciones priorizadas de prevención y recursos/enlaces del prototipo UX/UI.
 - Navegación entre secciones y diseño adaptable (responsive).
 
-## Integrantes
+**## Integrantes**
 
 | Integrante | Código |
 | :--- | :--- |
